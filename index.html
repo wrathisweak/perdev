@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PerDev · Chiva Pogi</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: #f7f3ff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1.2rem;
+        }
+
+        .site-container {
+            max-width: 1100px;
+            width: 100%;
+            background-image: url('denes.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            border-radius: 3rem 3rem 2rem 2rem;
+            box-shadow: 0 20px 40px rgba(102, 78, 156, 0.3);
+            padding: 1.8rem 2.2rem 2.8rem 2.2rem;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            position: relative;
+            isolation: isolate;
+        }
+
+        .site-container::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 245, 250, 0.75);
+            border-radius: inherit;
+            z-index: -1;
+        }
+
+        .site-container > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .header-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .logo h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            background: linear-gradient(145deg, #97287a, #5e3c9e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.2rem;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            background: white;
+            padding: 0.7rem 2rem;
+            border-radius: 60px;
+            font-weight: 600;
+            color: #3d2a5e;
+            box-shadow: 0 5px 12px rgba(168, 120, 200, 0.15);
+            transition: 0.2s;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-link i {
+            color: #b34180;
+            font-size: 1.2rem;
+        }
+
+        .nav-link.active {
+            background: #3b1e4f;
+            color: white;
+        }
+        .nav-link.active i {
+            color: #ffccf0;
+        }
+
+        .nav-link:hover {
+            background: #f3e6ff;
+            transform: scale(1.02);
+        }
+
+        /* home page */
+        .home-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .intro-card {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            background: #fef6fc;
+            border-radius: 2.5rem;
+            padding: 2rem;
+            border: 2px solid white;
+            box-shadow: 0 8px 0 #cfa8e0;
+        }
+
+        .intro-text {
+            flex: 2;
+            min-width: 260px;
+        }
+
+        .intro-text h2 {
+            font-size: 2.2rem;
+            color: #1f1a40;
+            font-weight: 600;
+        }
+
+        /* ----- NAME WITH IMAGE HANDLE (personal photo) ----- */
+        .name-with-photo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 0.8rem 0 0.5rem;
+        }
+        .name-highlight {
+            background: #ffd9f0;
+            display: inline-block;
+            padding: 0.2rem 1.2rem;
+            border-radius: 40px;
+            color: #a13d75;
+            font-weight: 600;
+            font-size: 1.4rem;
+            white-space: nowrap;
+        }
+        /* personal photo handle */
+        .personal-photo-handle {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid white;
+            box-shadow: 0 6px 0 #d59fc0;
+            cursor: pointer;
+            transition: 0.2s;
+            background: #ffe0f0;
+            flex-shrink: 0;
+        }
+        .personal-photo-handle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .personal-photo-handle:hover {
+            transform: scale(1.08);
+            border-color: #ffb0da;
+        }
+        .photo-caption {
+            font-size: 0.85rem;
+            color: #b34180;
+            margin-left: 0.2rem;
+        }
+
+        .intro-text p {
+            color: #2d284d;
+            margin: 0.8rem 0;
+            font-size: 1.1rem;
+        }
+
+        /* school badge with logo handle */
+        .school-badge {
+            background: white;
+            border-radius: 2rem;
+            padding: 1.2rem 1.5rem;
+            flex: 1;
+            min-width: 220px;
+            border: 2px dashed #c07ab6;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        .school-badge h3 {
+            color: #672b5c;
+            font-weight: 700;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .logo-handle {
+            width: 100%;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            border: 3px solid #ffc1e0;
+            box-shadow: 0 6px 0 #dd9bc4;
+            background: #fce6ff;
+            cursor: pointer;
+            transition: 0.2s;
+            margin: 0.5rem 0 0.2rem;
+        }
+        .logo-handle img {
+            width: 100%;
+            height: auto;
+            display: block;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+        }
+        .logo-handle:hover {
+            transform: scale(1.02);
+            border-color: #b34180;
+        }
+        .badge-caption {
+            font-size: 0.9rem;
+            color: #a54c86;
+            text-align: center;
+            background: #ffe6f3;
+            padding: 0.3rem 1rem;
+            border-radius: 60px;
+            border: 1px dashed #d881b6;
+        }
+
+        .mv-section {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .mv-card {
+            background: white;
+            flex: 1 1 200px;
+            border-radius: 2rem;
+            padding: 1.5rem;
+            border-bottom: 6px solid #b87bca;
+            box-shadow: 0 6px 0 #e1c0f0;
+        }
+        .mv-card h3 {
+            color: #3d2063;
+            margin-bottom: 0.5rem;
+            font-size: 1.6rem;
+        }
+        .mv-card p {
+            color: #313131;
+        }
+
+        .goals-section {
+            background: #fff0f9;
+            border-radius: 2rem;
+            padding: 1.6rem 2rem;
+            border: 2px solid white;
+        }
+        .goals-section h3 {
+            font-size: 1.8rem;
+            color: #431c46;
+        }
+        .goals-section ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+        .goals-section li {
+            margin: 0.8rem 0;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .goals-section i {
+            color: #bc70a8;
+        }
+
+        /* activities page (image-only panels) */
+        .activities-page {
+            display: none;
+            animation: fade 0.3s ease;
+        }
+
+        .activities-page.active-page {
+            display: block;
+        }
+
+        @keyframes fade {
+            from { opacity: 0.3; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #35003b;
+            margin-bottom: 0.5rem;
+        }
+        .page-sub {
+            color: #62376e;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .activity-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            margin: 1.8rem 0 2rem;
+            background: #ffeef7;
+            padding: 1.8rem 2rem;
+            border-radius: 3rem;
+            border: 2px solid white;
+        }
+
+        .activity-item {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #1d132b;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border-bottom: 1px solid #f4b6da;
+            padding: 0.6rem 0.5rem;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        .activity-item:hover {
+            background: rgba(255, 215, 240, 0.6);
+            border-radius: 60px;
+            padding-left: 1.2rem;
+        }
+        .activity-item i {
+            color: #c64f9c;
+            font-size: 1.3rem;
+            width: 2rem;
+        }
+        .pink-underline {
+            text-decoration: underline;
+            text-decoration-color: #ff89cf;
+            text-underline-offset: 8px;
+            text-decoration-thickness: 3px;
+        }
+
+        .content-panel {
+            background: #ffffffdb;
+            backdrop-filter: blur(8px);
+            border-radius: 3rem;
+            padding: 2rem 2.2rem;
+            margin-top: 2rem;
+            border: 3px solid white;
+            box-shadow: 0 16px 30px -12px #c774b5;
+            transition: 0.2s;
+            min-height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-only-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .image-handle {
+            width: 100%;
+            max-width: 700px;
+            border-radius: 2.5rem;
+            overflow: hidden;
+            box-shadow: 0 18px 30px -8px rgba(137, 58, 118, 0.5);
+            border: 4px solid white;
+            background: #ffe2f1;
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+
+        .image-handle img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+            aspect-ratio: 4 / 3;
+        }
+
+        .image-handle:hover {
+            transform: scale(1.01);
+            box-shadow: 0 22px 36px -8px #b45ba0;
+        }
+
+        .caption-tip {
+            font-size: 1.1rem;
+            color: #a54c86;
+            background: #ffecf5;
+            padding: 0.5rem 2rem;
+            border-radius: 60px;
+            border: 2px dashed #e09ac8;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* modal (used for all images) */
+        .image-modal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.2s;
+        }
+        .image-modal.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+        .modal-content {
+            background: #fff0fa;
+            padding: 1.5rem 1.5rem 1.8rem;
+            border-radius: 3rem;
+            max-width: 900px;
+            width: 90%;
+            border: 4px solid white;
+            box-shadow: 0 25px 40px #b873b0;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .modal-content img {
+            width: 100%;
+            max-height: 70vh;
+            object-fit: contain;
+            border-radius: 2rem;
+            background: #fadcf1;
+            padding: 0.5rem;
+        }
+        .modal-close {
+            position: absolute;
+            top: 1rem; right: 1.5rem;
+            background: #ac3c8b;
+            color: white;
+            border: none;
+            width: 3rem; height: 3rem;
+            border-radius: 50%;
+            font-size: 1.8rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px #492d40;
+            transition: 0.15s;
+        }
+        .modal-close:hover {
+            background: #d95baa;
+        }
+        .modal-caption {
+            margin-top: 1rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2d0e34;
+        }
+
+        .placeholder-message {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            color: #a56f99;
+            font-size: 1.3rem;
+            background: #fff2fb;
+            border-radius: 60px;
+            padding: 2rem;
+            border: 2px dashed #e09ac8;
+            width: 100%;
+        }
+
+        .footer-note {
+            margin-top: 2.5rem;
+            font-size: 0.95rem;
+            color: #6f5585;
+            background: rgba(255,255,255,0.7);
+            padding: 0.6rem 1.8rem;
+            border-radius: 60px;
+            text-align: center;
+            backdrop-filter: blur(4px);
+        }
+    </style>
+</head>
+<body>
+<div class="site-container">
+    <div class="header-nav">
+        <div class="logo">
+            <h1>✨ PerDev · Chiva Pogi</h1>
+        </div>
+        <div class="nav-links">
+            <a href="#" id="homeBtn" class="nav-link active"><i class="fa-solid fa-house"></i> Home</a>
+            <a href="#" id="activitiesBtn" class="nav-link"><i class="fa-solid fa-star"></i> Activities</a>
+        </div>
+    </div>
+
+    <!-- ========== HOME PAGE with PERSONAL PHOTO + SCHOOL LOGO ========== -->
+    <div id="homePage" class="home-content">
+        <div class="intro-card">
+            <div class="intro-text">
+                <h2>WELCOME GANG</h2>
+                
+                <!-- NAME + PERSONAL PHOTO HANDLE (side by side) -->
+                <div class="name-with-photo">
+                    <span class="name-highlight"><i class="fa-regular fa-face-smile"></i> Chiva, Calvin Khylle C.</span>
+                    <!-- personal photo handle: click to expand -->
+                    <div class="personal-photo-handle" id="personalPhotoHandle">
+                        <img src="pogi.jpg" alt="my photo placeholder">
+                    </div>
+                    <span class="photo-caption"><i class="fa-regular fa-mouse-pointer"></i> my pic</span>
+                </div>
+
+                <p><strong>Grade 11 – Archimedes</strong> <br> Gen. Ricardo G. Papa Sr. Memorial High School – Main DANES CAMPUS</p>
+                <p><i class="fa-regular fa-location-dot" style="color:#be68a5;"></i> Gen. Luna Street, Ususan, Taguig City</p>
+            </div>
+
+            <!-- SCHOOL BADGE with LOGO HANDLE -->
+            <div class="school-badge">
+                <h3><i class="fa-regular fa-school"></i> GRPMHS</h3>
+                <div class="logo-handle" id="schoolLogoHandle">
+                    <img src="logo.png" alt="school logo placeholder">
+                </div>
+                <div class="badge-caption">
+                    <i class="fa-regular fa-mouse-pointer"></i> click logo to enlarge
+                </div>
+                <p><strong> Gen. Ricardo G. Papa Sr. Memorial High School </strong> <br> <span style="color:#753b68;">"Rpapa kung saan masungit ang tindera sa canteen tapos makunat pa fries"</span></p>
+            </div>
+        </div>
+
+        <div class="mv-section">
+            <div class="mv-card">
+                <h3>🌟 Mission</h3>
+                <p>To nurture learners to become emotionally resilient, self-aware, and values-driven individuals ready for lifelong challenges.</p>
+            </div>
+            <div class="mv-card">
+                <h3>✨ Vision</h3>
+                <p>A community of empowered, principled, and compassionate youth who contribute positively to society.</p>
+            </div>
+            <div class="mv-card">
+                <h3>🏫 School background</h3>
+                <p>Founded with the goal of accessible and quality education. The DANES campus fosters personal and academic development.</p>
+            </div>
+        </div>
+
+        <div class="goals-section">
+            <h3><i class="fa-regular fa-bullseye"></i> My Goals</h3>
+            <ul>
+                <li><i class="fa-regular fa-heart"></i> To cultivate self-awareness—specifically how my habits and mindset affect my daily productivity.</li>
+                <li><i class="fa-regular fa-brain"></i> To strengthen my resilience and ability to stay calm under pressure or during unexpected changes.</li>
+                <li><i class="fa-regular fa-chart-line"></i> To master time management and prioritize tasks that align with my long-term aspirations.</li>
+                <li><i class="fa-regular fa-lightbulb"></i> To actively practice empathy and clear communication in my interactions with others.</li>
+            </ul>
+        </div>
+
+        <div style="background: #edd9f5; border-radius: 2rem; padding: 1rem 2rem; border: 2px solid white;">
+            <p style="font-size:1.2rem;"><i class="fa-regular fa-folder-open" style="color:#ac4f96;"></i> On this website, you will find my activities, assignments, and reflections in Personal Development. These outputs show my learning, growth, and progress throughout the subject.</p>
+        </div>
+    </div>
+
+    <!-- ========== ACTIVITIES PAGE (same as before) ========== -->
+    <div id="activitiesPage" class="activities-page">
+        <div class="page-title"><i class="fa-regular fa-pen-field"></i> Activities & Assignments</div>
+        <div class="page-sub">click any pink‑underlined item → big image panel 👇</div>
+
+        <div class="activity-list">
+            <div class="activity-item" data-target="act1"><i class="fa-regular fa-circle-check"></i><span class="pink-underline">ACTIVITY 1.4 - EVALUATING PERSONAL DEVELOPMENT</span></div>
+            <div class="activity-item" data-target="act2"><i class="fa-regular fa-circle-check"></i><span class="pink-underline">ACTIVITY 2 - MY RESPONSIBILITY MAP</span></div>
+            <div class="activity-item" data-target="act3"><i class="fa-regular fa-circle-check"></i><span class="pink-underline">ACTIVITY 3 - 3 THINGS, GESTURE, CELEBRITY</span></div>
+            <div class="activity-item" data-target="act4"><i class="fa-regular fa-circle-check"></i><span class="pink-underline">ACTIVITY 4 - PICTURE ANALYSIS</span></div>
+            <div class="activity-item" data-target="act5"><i class="fa-regular fa-circle-check"></i><span class="pink-underline">ACTIVITY 5 - FAMILY GENOGRAM</span></div>
+            <div class="activity-item" data-target="assign1"><i class="fa-regular fa-pen-to-square"></i><span class="pink-underline">ASSIGNMENT 1 - REASONS OF ATTRACTION</span></div>
+            <div class="activity-item" data-target="assign2"><i class="fa-regular fa-pen-to-square"></i><span class="pink-underline">ASSIGNMENT 2 - DEVELOPMENTAL CHALLENGES OF ADOLESCENCE</span></div>
+        </div>
+
+        <div id="contentPanel" class="content-panel">
+            <div class="placeholder-message">
+                <i class="fa-regular fa-hand-point-up"></i> click any activity above to see image
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-note">
+        <i class="fa-regular fa-compass"></i> Kung kaya nila, Edi sila na
+    </div>
+</div>
+
+<!-- modal for expanded image (used globally) -->
+<div id="imageModal" class="image-modal">
+    <div class="modal-content">
+        <button class="modal-close" id="closeModalBtn"><i class="fa-solid fa-xmark"></i></button>
+        <img id="expandedImg" src="" alt="expanded view">
+        <div id="modalCaption" class="modal-caption"></div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ----- PAGE TOGGLE -----
+        const homePage = document.getElementById('homePage');
+        const activitiesPage = document.getElementById('activitiesPage');
+        const homeBtn = document.getElementById('homeBtn');
+        const activitiesBtn = document.getElementById('activitiesBtn');
+
+        function showHome() {
+            homePage.style.display = 'flex';
+            activitiesPage.classList.remove('active-page');
+            homeBtn.classList.add('active');
+            activitiesBtn.classList.remove('active');
+        }
+        function showActivities() {
+            homePage.style.display = 'none';
+            activitiesPage.classList.add('active-page');
+            activitiesBtn.classList.add('active');
+            homeBtn.classList.remove('active');
+        }
+
+        homeBtn.addEventListener('click', (e) => { e.preventDefault(); showHome(); });
+        activitiesBtn.addEventListener('click', (e) => { e.preventDefault(); showActivities(); });
+        showHome();
+
+        // ----- MODAL CONTROL -----
+        const modal = document.getElementById('imageModal');
+        const expandedImg = document.getElementById('expandedImg');
+        const modalCaption = document.getElementById('modalCaption');
+        const closeModal = document.getElementById('closeModalBtn');
+
+        function openModal(src, caption) {
+            expandedImg.src = src;
+            modalCaption.textContent = caption || ' ';
+            modal.classList.add('show');
+        }
+
+        closeModal.addEventListener('click', () => {
+            modal.classList.remove('show');
+        });
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) modal.classList.remove('show');
+        });
+
+        // ----- PERSONAL PHOTO HANDLE (beside name) -----
+        const personalHandle = document.getElementById('personalPhotoHandle');
+        if (personalHandle) {
+            const personalImg = personalHandle.querySelector('img');
+            personalHandle.addEventListener('click', () => {
+                openModal(personalImg.src, 'Chiva, Calvin Khylle C.');
+            });
+        }
+
+        // ----- SCHOOL LOGO HANDLE -----
+        const logoHandle = document.getElementById('schoolLogoHandle');
+        if (logoHandle) {
+            const logoImg = logoHandle.querySelector('img');
+            logoHandle.addEventListener('click', () => {
+                openModal(logoImg.src, 'GRPMHS official logo');
+            });
+        }
+
+        // ----- ACTIVITIES: IMAGE-ONLY PANELS (unchanged) -----
+        const panel = document.getElementById('contentPanel');
+
+        const imageMap = {
+            act1: { src: 'act 1.4.jpg', caption: 'ACTIVITY 1.4 – Evaluating personal development (my worksheet)' },
+            act2: { src: 'act 2.jpg', caption: 'ACTIVITY 2 – My responsibility map (hand drawn)' },
+            act3: { src: 'act 3.jpg', caption: 'ACTIVITY 3 – 3 things, gesture, celebrity collage' },
+            act4: { src: 'act 4.jpg', caption: 'ACTIVITY 4 – Picture analysis: tree with roots' },
+            act5: { src: 'act 5.jpg', caption: 'ACTIVITY 5 – Family genogram chart' },
+            assign1: { src: 'ass 1.jpg', caption: 'ASSIGNMENT 1 – Reasons of attraction (mind map)' },
+            assign2: { src: 'ass 2.jpg', caption: 'ASSIGNMENT 2 – Developmental challenges of adolescence (journal)' }
+        };
+
+        function buildImageOnlyPanel(targetKey) {
+            const data = imageMap[targetKey] || { src: 'https://picsum.photos/id/1/800/600', caption: 'activity image' };
+            
+            const container = document.createElement('div');
+            container.className = 'image-only-container';
+
+            const imgDiv = document.createElement('div');
+            imgDiv.className = 'image-handle';
+            const img = document.createElement('img');
+            img.src = data.src;
+            img.alt = data.caption;
+            img.loading = 'lazy';
+            imgDiv.appendChild(img);
+
+            const tip = document.createElement('div');
+            tip.className = 'caption-tip';
+            tip.innerHTML = '<i class="fa-regular fa-eye"></i> click image to enlarge';
+
+            container.appendChild(imgDiv);
+            container.appendChild(tip);
+
+            imgDiv.addEventListener('click', () => {
+                openModal(data.src, data.caption);
+            });
+
+            return container;
+        }
+
+        const items = document.querySelectorAll('.activity-item');
+        items.forEach(item => {
+            item.addEventListener('click', function(e) {
+                const target = this.dataset.target;
+                panel.innerHTML = '';
+                const content = buildImageOnlyPanel(target);
+                panel.appendChild(content);
+                panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            });
+        });
+    })();
+</script>
+</body>
+</html>
